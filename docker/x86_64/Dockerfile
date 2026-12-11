@@ -25,7 +25,7 @@ WORKDIR /glean-code
 # install_deps.sh clones hsthrift (unpinned, as upstream CI does) and generates glean.cabal.
 COPY install_deps.sh Makefile glean.cabal.in cabal.project LICENSE /glean-code/
 COPY mk /glean-code/mk
-ARG THREADS=4
+ARG THREADS=8
 RUN ./install_deps.sh --threads ${THREADS} --use-system-libs && rm -rf /tmp/fbcode_builder_getdeps-*
 ENV LD_LIBRARY_PATH=/root/.hsthrift/lib PKG_CONFIG_PATH=/root/.hsthrift/lib/pkgconfig
 # Fetch the Hackage index outside /glean-code: cabal.project lists packages that aren't copied in yet.
@@ -40,8 +40,8 @@ RUN make -C hsthrift setup-folly && make -C hsthrift setup-folly-version
 # python, typescript and dotnet tests default on; go-tests defaults off and is turned on here.
 ENV CABAL_CONFIG_FLAGS="-f-bundled-folly -f-hack-tests -f-rust-tests -f-clang-tests -f-flow-tests -fgo-tests --index-state=2025-04-14T00:00:00Z"
 # Parallel C++ builds (upstream uses -j$(nproc)).
-ENV MAKEFLAGS=-j4
-ARG EXTRA_GHC_OPTS="-j2 +RTS -A128m -n2m -RTS"
+ENV MAKEFLAGS=-j8
+ARG EXTRA_GHC_OPTS="-j4 +RTS -A128m -n2m -RTS"
 ENV EXTRA_GHC_OPTS=${EXTRA_GHC_OPTS}
 RUN make thrift
 
