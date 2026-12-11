@@ -110,6 +110,8 @@ COPY --from=indexers /opt/node /opt/node
 COPY --from=indexers /opt/dotnet /opt/dotnet
 COPY --from=indexers /usr/local/go /usr/local/go
 COPY --from=indexers /opt/indexers /opt/indexers
+# The SCIP snapshot tests call scip-to-glean by its in-tree cargo path, which the dockerignore leaves out.
+COPY --from=indexers /opt/indexers/bin/scip-to-glean /glean-code/glean/lang/scip/indexer/scip_to_glean/target/release/scip-to-glean
 ENV PATH=/opt/indexers/bin:/opt/node/bin:/opt/dotnet:/usr/local/go/bin:$PATH \
     DOTNET_ROOT=/opt/dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 RUN node --version && dotnet --list-sdks && go version \
