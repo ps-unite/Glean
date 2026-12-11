@@ -35,6 +35,8 @@ permissions:
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/glean
   CACHE: ghcr.io/${{ github.repository_owner }}/glean-buildcache:buildcache
+  # `indexers` starts from its own base, so its export would replace the Haskell chain's cache; it gets its own ref.
+  CACHE_INDEXERS: ghcr.io/${{ github.repository_owner }}/glean-buildcache:indexers
 
 jobs:
   image:
@@ -54,7 +56,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # One step per stage, in dependency order. Each export is a superset of the previous one.
+      # One step per stage, in dependency order. Each export from deps to build is a superset of the previous one.
       - name: Stage deps
         uses: docker/build-push-action@v6
         with:
@@ -140,8 +142,8 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: indexers
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: type=registry,ref=${{ env.CACHE_INDEXERS }}
+          cache-to: type=registry,ref=${{ env.CACHE_INDEXERS }},mode=max
           push: false
 
       - name: Stage test (make test)
@@ -151,7 +153,9 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: test
-          cache-from: type=registry,ref=${{ env.CACHE }}
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}
+            type=registry,ref=${{ env.CACHE_INDEXERS }}
           cache-to: type=registry,ref=${{ env.CACHE }},mode=max
           push: false
 
@@ -163,7 +167,9 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: runtime
-          cache-from: type=registry,ref=${{ env.CACHE }}
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}
+            type=registry,ref=${{ env.CACHE_INDEXERS }}
           push: true
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
