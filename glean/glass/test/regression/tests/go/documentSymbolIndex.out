@@ -3,7 +3,7 @@
     {
         "referenced_file_digests": {},
         "revision": "testhash",
-        "size": 2,
+        "size": 52,
         "symbols": {
             "11": [
                 {
@@ -21,7 +21,7 @@
                             "aString": ""
                         },
                         "symbolSignature": {
-                            "aString": "Package leaphash is a utility package for computing the hash value of the\nofficial leap-second.list document"
+                            "aString": "package leaphash"
                         }
                     },
                     "range": {
@@ -37,7 +37,33 @@
                 {
                     "attributes": {
                         "symbolKind": {
-                            "aInteger": 8
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "0"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var data string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 14,
+                        "columnEnd": 18,
+                        "lineBegin": 24,
+                        "lineEnd": 24
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/0"
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 14
                         },
                         "symbolLanguage": {
                             "aInteger": 14
@@ -49,16 +75,1722 @@
                             "aString": ""
                         },
                         "symbolSignature": {
-                            "aString": "Compute returns the sha1 sum of all non whitespace characters in data\nexcluding comments. Since it includes logic for special lines specific\nto the leap-second.list format its not a general purpose function and\nshould be only used to verify the integrity of an official leap-second.list\ndocument."
+                            "aString": "func Compute(data string) string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 1,
+                        "columnEnd": 2,
+                        "lineBegin": 24,
+                        "lineEnd": 68
+                    },
+                    "sym": "test/go/scip-go/gomod/github.com%2Ffacebook%2Ftime/glean/%60github.com%2Ffacebook%2Ftime%60%2FCompute%28%29."
+                }
+            ],
+            "25": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "0"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var data string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 32,
+                        "columnEnd": 36,
+                        "lineBegin": 25,
+                        "lineEnd": 25
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/0",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 14,
+                            "columnEnd": 18,
+                            "lineBegin": 24,
+                            "lineEnd": 24
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 2,
+                        "columnEnd": 7,
+                        "lineBegin": 25,
+                        "lineEnd": 25
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1"
+                }
+            ],
+            "27": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "2"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filtered string"
                         }
                     },
                     "range": {
                         "columnBegin": 6,
-                        "columnEnd": 13,
-                        "lineBegin": 24,
-                        "lineEnd": 24
+                        "columnEnd": 14,
+                        "lineBegin": 27,
+                        "lineEnd": 27
                     },
-                    "sym": "test/go/scip-go/gomod/github.com%2Ffacebook%2Ftime/glean/%60github.com%2Ffacebook%2Ftime%60%2FCompute%28%29."
+                    "sym": "test/go/leaphash.go%2Flocal/2"
+                }
+            ],
+            "28": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "3"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filterBlanks func(r rune) rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 2,
+                        "columnEnd": 14,
+                        "lineBegin": 28,
+                        "lineEnd": 28
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/3"
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "4"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var r rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 23,
+                        "columnEnd": 24,
+                        "lineBegin": 28,
+                        "lineEnd": 28
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/4"
+                }
+            ],
+            "29": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "4"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var r rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 6,
+                        "columnEnd": 7,
+                        "lineBegin": 29,
+                        "lineEnd": 29
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/4",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 23,
+                            "columnEnd": 24,
+                            "lineBegin": 28,
+                            "lineEnd": 28
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "4"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var r rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 18,
+                        "columnEnd": 19,
+                        "lineBegin": 29,
+                        "lineEnd": 29
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/4",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 23,
+                            "columnEnd": 24,
+                            "lineBegin": 28,
+                            "lineEnd": 28
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "32": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "4"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var r rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 10,
+                        "columnEnd": 11,
+                        "lineBegin": 32,
+                        "lineEnd": 32
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/4",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 23,
+                            "columnEnd": 24,
+                            "lineBegin": 28,
+                            "lineEnd": 28
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "35": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 22,
+                        "columnEnd": 27,
+                        "lineBegin": 35,
+                        "lineEnd": 35
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 6,
+                        "columnEnd": 7,
+                        "lineBegin": 35,
+                        "lineEnd": 35
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5"
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 14,
+                        "columnEnd": 15,
+                        "lineBegin": 35,
+                        "lineEnd": 35
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 30,
+                        "columnEnd": 31,
+                        "lineBegin": 35,
+                        "lineEnd": 35
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "36": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 24,
+                        "columnEnd": 29,
+                        "lineBegin": 36,
+                        "lineEnd": 36
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 61,
+                        "columnEnd": 66,
+                        "lineBegin": 36,
+                        "lineEnd": 36
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 30,
+                        "columnEnd": 31,
+                        "lineBegin": 36,
+                        "lineEnd": 36
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 67,
+                        "columnEnd": 68,
+                        "lineBegin": 36,
+                        "lineEnd": 36
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "39": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 42,
+                        "columnEnd": 47,
+                        "lineBegin": 39,
+                        "lineEnd": 39
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 57,
+                        "columnEnd": 62,
+                        "lineBegin": 39,
+                        "lineEnd": 39
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "2"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filtered string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 4,
+                        "columnEnd": 12,
+                        "lineBegin": 39,
+                        "lineEnd": 39
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/2",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 14,
+                            "lineBegin": 27,
+                            "lineEnd": 27
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "3"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filterBlanks func(r rune) rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 28,
+                        "columnEnd": 40,
+                        "lineBegin": 39,
+                        "lineEnd": 39
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/3",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 14,
+                            "lineBegin": 28,
+                            "lineEnd": 28
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 48,
+                        "columnEnd": 49,
+                        "lineBegin": 39,
+                        "lineEnd": 39
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 63,
+                        "columnEnd": 64,
+                        "lineBegin": 39,
+                        "lineEnd": 39
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "40": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 31,
+                        "columnEnd": 36,
+                        "lineBegin": 40,
+                        "lineEnd": 40
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 37,
+                        "columnEnd": 38,
+                        "lineBegin": 40,
+                        "lineEnd": 40
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "44": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "1"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var lines []string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 12,
+                        "columnEnd": 17,
+                        "lineBegin": 44,
+                        "lineEnd": 44
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/1",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 7,
+                            "lineBegin": 25,
+                            "lineEnd": 25
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "5"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 18,
+                        "columnEnd": 19,
+                        "lineBegin": 44,
+                        "lineEnd": 44
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/5",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 35,
+                            "lineEnd": 35
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "6"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var line string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 4,
+                        "columnEnd": 8,
+                        "lineBegin": 44,
+                        "lineEnd": 44
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/6"
+                }
+            ],
+            "46": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "6"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var line string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 32,
+                        "columnEnd": 36,
+                        "lineBegin": 46,
+                        "lineEnd": 46
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/6",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 4,
+                            "columnEnd": 8,
+                            "lineBegin": 44,
+                            "lineEnd": 44
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "7"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var commentPos int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 4,
+                        "columnEnd": 14,
+                        "lineBegin": 46,
+                        "lineEnd": 46
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/7"
+                }
+            ],
+            "47": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "7"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var commentPos int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 7,
+                        "columnEnd": 17,
+                        "lineBegin": 47,
+                        "lineEnd": 47
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/7",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 4,
+                            "columnEnd": 14,
+                            "lineBegin": 46,
+                            "lineEnd": 46
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "48": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "6"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var line string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 5,
+                        "columnEnd": 9,
+                        "lineBegin": 48,
+                        "lineEnd": 48
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/6",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 4,
+                            "columnEnd": 8,
+                            "lineBegin": 44,
+                            "lineEnd": 44
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "6"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var line string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 12,
+                        "columnEnd": 16,
+                        "lineBegin": 48,
+                        "lineEnd": 48
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/6",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 4,
+                            "columnEnd": 8,
+                            "lineBegin": 44,
+                            "lineEnd": 44
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "7"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var commentPos int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 21,
+                        "columnEnd": 31,
+                        "lineBegin": 48,
+                        "lineEnd": 48
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/7",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 4,
+                            "columnEnd": 14,
+                            "lineBegin": 46,
+                            "lineEnd": 46
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "51": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "2"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filtered string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 4,
+                        "columnEnd": 12,
+                        "lineBegin": 51,
+                        "lineEnd": 51
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/2",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 14,
+                            "lineBegin": 27,
+                            "lineEnd": 27
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "3"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filterBlanks func(r rune) rune"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 28,
+                        "columnEnd": 40,
+                        "lineBegin": 51,
+                        "lineEnd": 51
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/3",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 14,
+                            "lineBegin": 28,
+                            "lineEnd": 28
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "6"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var line string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 42,
+                        "columnEnd": 46,
+                        "lineBegin": 51,
+                        "lineEnd": 51
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/6",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 4,
+                            "columnEnd": 8,
+                            "lineBegin": 44,
+                            "lineEnd": 44
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "56": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "2"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var filtered string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 44,
+                        "columnEnd": 52,
+                        "lineBegin": 56,
+                        "lineEnd": 56
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/2",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 14,
+                            "lineBegin": 27,
+                            "lineEnd": 27
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "8"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var hash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 2,
+                        "columnEnd": 6,
+                        "lineBegin": 56,
+                        "lineEnd": 56
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/8"
+                }
+            ],
+            "58": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "9"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var groupedHash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 6,
+                        "columnEnd": 17,
+                        "lineBegin": 58,
+                        "lineEnd": 58
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/9"
+                }
+            ],
+            "60": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "10"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 6,
+                        "columnEnd": 7,
+                        "lineBegin": 60,
+                        "lineEnd": 60
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/10"
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "10"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 14,
+                        "columnEnd": 15,
+                        "lineBegin": 60,
+                        "lineEnd": 60
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/10",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 60,
+                            "lineEnd": 60
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "10"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 21,
+                        "columnEnd": 22,
+                        "lineBegin": 60,
+                        "lineEnd": 60
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/10",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 60,
+                            "lineEnd": 60
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "61": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "9"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var groupedHash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 6,
+                        "columnEnd": 17,
+                        "lineBegin": 61,
+                        "lineEnd": 61
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/9",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 17,
+                            "lineBegin": 58,
+                            "lineEnd": 58
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "62": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "9"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var groupedHash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 4,
+                        "columnEnd": 15,
+                        "lineBegin": 62,
+                        "lineEnd": 62
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/9",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 17,
+                            "lineBegin": 58,
+                            "lineEnd": 58
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "64": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "10"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 23,
+                        "columnEnd": 24,
+                        "lineBegin": 64,
+                        "lineEnd": 64
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/10",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 60,
+                            "lineEnd": 60
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "10"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var i int"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 30,
+                        "columnEnd": 31,
+                        "lineBegin": 64,
+                        "lineEnd": 64
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/10",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 7,
+                            "lineBegin": 60,
+                            "lineEnd": 60
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "8"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var hash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 18,
+                        "columnEnd": 22,
+                        "lineBegin": 64,
+                        "lineEnd": 64
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/8",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 2,
+                            "columnEnd": 6,
+                            "lineBegin": 56,
+                            "lineEnd": 56
+                        },
+                        "repository": "test"
+                    }
+                },
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "9"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var groupedHash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 3,
+                        "columnEnd": 14,
+                        "lineBegin": 64,
+                        "lineEnd": 64
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/9",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 17,
+                            "lineBegin": 58,
+                            "lineEnd": 58
+                        },
+                        "repository": "test"
+                    }
+                }
+            ],
+            "67": [
+                {
+                    "attributes": {
+                        "symbolKind": {
+                            "aInteger": 15
+                        },
+                        "symbolLanguage": {
+                            "aInteger": 14
+                        },
+                        "symbolName": {
+                            "aString": "9"
+                        },
+                        "symbolParent": {
+                            "aString": ""
+                        },
+                        "symbolSignature": {
+                            "aString": "var groupedHash string"
+                        }
+                    },
+                    "range": {
+                        "columnBegin": 9,
+                        "columnEnd": 20,
+                        "lineBegin": 67,
+                        "lineEnd": 67
+                    },
+                    "sym": "test/go/leaphash.go%2Flocal/9",
+                    "target": {
+                        "filepath": "leaphash.go",
+                        "range": {
+                            "columnBegin": 6,
+                            "columnEnd": 17,
+                            "lineBegin": 58,
+                            "lineEnd": 58
+                        },
+                        "repository": "test"
+                    }
                 }
             ]
         },
