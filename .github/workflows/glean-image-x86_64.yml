@@ -122,6 +122,18 @@ jobs:
           cache-to: type=registry,ref=${{ env.CACHE }},mode=max
           push: false
 
+      # Indexers don't depend on the Haskell stages; they're built here so `test` finds them in the cache.
+      - name: Stage indexers
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: indexers
+          cache-from: type=registry,ref=${{ env.CACHE }}
+          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          push: false
+
       - name: Stage test (make test)
         uses: docker/build-push-action@v6
         with:

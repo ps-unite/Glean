@@ -8,3 +8,4 @@ Dockerfile
 .github
 docker/**
 !docker/x86_64/cabal-make.sh
+glean/lang/scip/indexer/scip_to_glean/target
