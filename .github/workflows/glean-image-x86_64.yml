@@ -41,9 +41,11 @@ permissions:
 
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/glean
-  CACHE: ghcr.io/${{ github.repository_owner }}/glean-buildcache:buildcache
-  # `indexers` starts from its own base, so its export would replace the Haskell chain's cache; it gets its own ref.
-  CACHE_INDEXERS: ghcr.io/${{ github.repository_owner }}/glean-buildcache:indexers
+  # One cache tag per stage. An export replaces everything under its tag, so stages sharing a tag would each wipe
+  # the later stages' layers (deps runs first, so thrift onwards would never hit). Each stage reads its own tag from
+  # the last run and the stage before it from this run; mode=max exports every layer up to the target.
+  # :buildcache is the old shared tag, read once so the first run on per-stage tags doesn't rebuild; drop it after.
+  CACHE: ghcr.io/${{ github.repository_owner }}/glean-buildcache
 
 jobs:
   image:
@@ -71,8 +73,9 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: deps
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:deps
+          cache-to: type=registry,ref=${{ env.CACHE }}:deps,mode=max
           push: false
 
       - name: Stage thrift
@@ -82,8 +85,11 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: thrift
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:thrift
+            type=registry,ref=${{ env.CACHE }}:deps
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:thrift,mode=max
           push: false
 
       - name: Stage gen
@@ -93,8 +99,11 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: gen
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:gen
+            type=registry,ref=${{ env.CACHE }}:thrift
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:gen,mode=max
           push: false
 
       - name: Stage hsdeps
@@ -104,8 +113,11 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: hsdeps
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:hsdeps
+            type=registry,ref=${{ env.CACHE }}:gen
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:hsdeps,mode=max
           push: false
 
       - name: Stage core
@@ -115,8 +127,11 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: core
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:core
+            type=registry,ref=${{ env.CACHE }}:hsdeps
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:core,mode=max
           push: false
 
       - name: Stage schema
@@ -126,8 +141,11 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: schema
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:schema
+            type=registry,ref=${{ env.CACHE }}:core
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:schema,mode=max
           push: false
 
       - name: Stage build
@@ -137,8 +155,11 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: build
-          cache-from: type=registry,ref=${{ env.CACHE }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:build
+            type=registry,ref=${{ env.CACHE }}:schema
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:build,mode=max
           push: false
 
       # Indexers don't depend on the Haskell stages; they're built here so `test` finds them in the cache.
@@ -149,8 +170,9 @@ jobs:
           file: docker/x86_64/Dockerfile
           platforms: linux/amd64
           target: indexers
-          cache-from: type=registry,ref=${{ env.CACHE_INDEXERS }}
-          cache-to: type=registry,ref=${{ env.CACHE_INDEXERS }},mode=max
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:indexers
+          cache-to: type=registry,ref=${{ env.CACHE }}:indexers,mode=max
           push: false
 
       - name: Stage test (make test)
@@ -161,9 +183,11 @@ jobs:
           platforms: linux/amd64
           target: test
           cache-from: |
-            type=registry,ref=${{ env.CACHE }}
-            type=registry,ref=${{ env.CACHE_INDEXERS }}
-          cache-to: type=registry,ref=${{ env.CACHE }},mode=max
+            type=registry,ref=${{ env.CACHE }}:test
+            type=registry,ref=${{ env.CACHE }}:build
+            type=registry,ref=${{ env.CACHE }}:indexers
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:test,mode=max
           push: false
 
       # Push only from main: a merge, or a manual run with `push` ticked. PRs build and test only.
@@ -180,8 +204,10 @@ jobs:
           platforms: linux/amd64
           target: runtime
           cache-from: |
-            type=registry,ref=${{ env.CACHE }}
-            type=registry,ref=${{ env.CACHE_INDEXERS }}
+            type=registry,ref=${{ env.CACHE }}:test
+            type=registry,ref=${{ env.CACHE }}:build
+            type=registry,ref=${{ env.CACHE }}:indexers
+            type=registry,ref=${{ env.CACHE }}:buildcache
           push: true
           tags: |
             ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short }}
