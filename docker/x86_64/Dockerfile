@@ -1,12 +1,17 @@
+# syntax=docker/dockerfile:1
+# (A current frontend, for COPY --exclude and --parents: they keep test data out of the Haskell stages' cache keys.)
 # Glean built and tested on linux/amd64, following .github/workflows/ci.yml (job "ci", ghc 9.4.7, gcc).
 # Stages: deps -> thrift -> gen -> hsdeps -> core -> schema -> build -> test (runs `make test`) -> runtime (deployable image).
-# `indexers` (SCIP indexers and scip-to-glean) builds independently from ubuntu:24.04; `test` and `runtime` copy from it,
+# `indexers` (SCIP indexers and scip-to-glean) builds independently from the pinned ubuntu:24.04; `test` and `runtime` copy from it,
 # so changing an indexer pin doesn't invalidate the Haskell stages.
 # Departures from ci.yml: hack, rust, clang and flow tests are off (their indexers aren't installed); glass, glean-clang,
 # hie and lsp aren't built as targets.
 # Incremental (ownership) databases need x86_64: other architectures compile a stub in glean/rts/ownership.
 
-FROM ubuntu:24.04 AS deps
+# Pinned by digest so a new ubuntu:24.04 push doesn't invalidate every cached layer. Update the pin by hand.
+ARG UBUNTU=ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+
+FROM ${UBUNTU} AS deps
 ENV DEBIAN_FRONTEND=noninteractive LANG=en_US.UTF-8
 RUN apt-get update && apt-get install -y curl locales \
  && locale-gen en_US.UTF-8 && update-locale LANG=en_US.UTF-8
@@ -33,7 +38,9 @@ RUN cd /tmp && cabal update
 
 # The long build is split into stages so CI can build (and cache) one per job.
 FROM deps AS thrift
-COPY . /glean-code
+# Test-case data is only read by `make test`, so it's copied in the test stage: changing it doesn't rebuild the Haskell stages.
+COPY --exclude=glean/lang/*/tests/cases --exclude=glean/lang/codemarkup/tests/*/cases --exclude=glean/tools/derive/test/cases \
+     . /glean-code
 RUN make -C hsthrift setup-folly && make -C hsthrift setup-folly-version
 # One value for every stage, `make test` included. The test flags only toggle `buildable` on test suites, but they're part
 # of cabal's configuration, so changing them between stages would reconfigure (and risk rebuilding) the glean package.
@@ -73,7 +80,7 @@ RUN mkdir -p /out/bin /out/lib \
 
 # SCIP indexers at upstream ci.yml's versions, plus scip-to-glean. Upstream leaves scip-python and scip-go unpinned;
 # they're pinned here to the latest releases on 2026-12-11.
-FROM ubuntu:24.04 AS indexers
+FROM ${UBUNTU} AS indexers
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y curl ca-certificates xz-utils git build-essential libicu74
 ARG NODE_VERSION=20.20.2
@@ -116,9 +123,10 @@ ENV PATH=/opt/indexers/bin:/opt/node/bin:/opt/dotnet:/usr/local/go/bin:$PATH \
     DOTNET_ROOT=/opt/dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 RUN node --version && dotnet --list-sdks && go version \
  && which scip-python scip-typescript scip-dotnet scip-go scip-to-glean
+COPY --parents glean/lang/*/tests/cases glean/lang/codemarkup/tests/*/cases glean/tools/derive/test/cases /glean-code/
 RUN make test
 
-FROM ubuntu:24.04 AS runtime
+FROM ${UBUNTU} AS runtime
 LABEL org.opencontainers.image.source="https://github.com/ps-unite/Glean"
 LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 COPY --from=build /out/lib /opt/glean/lib
