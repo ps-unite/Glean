@@ -28,7 +28,8 @@ COPY mk /glean-code/mk
 ARG THREADS=4
 RUN ./install_deps.sh --threads ${THREADS} --use-system-libs && rm -rf /tmp/fbcode_builder_getdeps-*
 ENV LD_LIBRARY_PATH=/root/.hsthrift/lib PKG_CONFIG_PATH=/root/.hsthrift/lib/pkgconfig
-RUN cabal update
+# Fetch the Hackage index outside /glean-code: cabal.project lists packages that aren't copied in yet.
+RUN cd /tmp && cabal update
 
 # The long build is split into stages so CI can build (and cache) one per job.
 FROM deps AS thrift
