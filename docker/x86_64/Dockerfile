@@ -1,5 +1,5 @@
 # Glean built and tested on linux/amd64, following .github/workflows/ci.yml (job "ci", ghc 9.4.7, gcc).
-# Stages: deps -> thrift -> gen -> build -> test (runs `make test`) -> runtime (deployable image).
+# Stages: deps -> thrift -> gen -> hsdeps -> core -> schema -> build -> test (runs `make test`) -> runtime (deployable image).
 # Departures from ci.yml: tests needing external indexers are off; glass, glean-clang, hie and lsp aren't built.
 # Incremental (ownership) databases need x86_64: other architectures compile a stub in glean/rts/ownership.
 
@@ -39,7 +39,22 @@ RUN make thrift
 FROM thrift AS gen
 RUN make gen-bytecode gen-schema thrift-schema-hs
 
-FROM gen AS build
+# Checkpoints inside the Haskell build. Each stage is one layer that CI exports to the
+# registry cache as soon as it finishes, so a dead runner only loses the stage in progress.
+# `cabal-make` runs cabal exactly as the Makefile's $(CABAL) does, so build hashes match.
+COPY docker/x86_64/cabal-make.sh /usr/local/bin/cabal-make
+
+FROM gen AS hsdeps
+RUN make cxx-libraries
+RUN cabal-make build --only-dependencies glean glean-server glean-hyperlink
+
+FROM hsdeps AS core
+RUN cabal-make build glean:lib:core
+
+FROM core AS schema
+RUN cabal-make build glean:lib:schema
+
+FROM schema AS build
 RUN make
 RUN mkdir -p /out/bin /out/lib \
  && cp "$(cabal -v0 list-bin $CABAL_CONFIG_FLAGS exe:glean)" "$(cabal -v0 list-bin $CABAL_CONFIG_FLAGS exe:glean-server)" /out/bin/ \
