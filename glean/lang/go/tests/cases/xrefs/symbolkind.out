@@ -1,5 +1,16 @@
 [
   "@generated",
+  { "key": { "symbol": { "key": "leaphash.go/local 0" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 1" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 10" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 2" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 3" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 4" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 5" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 6" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 7" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 8" }, "kind": 12 } },
+  { "key": { "symbol": { "key": "leaphash.go/local 9" }, "kind": 12 } },
   {
     "key": {
       "symbol": {
@@ -13,7 +24,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/facebook/time glean `github.com/facebook/time`/Compute()."
       },
-      "kind": 5
+      "kind": 11
     }
   },
   {

@@ -1,1 +1,8 @@
-{ "@generated": null, "scip.Definition.1": 2, "scip.SymbolDocumentation.1": 3 }
+{
+  "@generated": null,
+  "facts_searched": {
+    "scip.Definition.1": 13,
+    "scip.SymbolDocumentation.1": 2
+  },
+  "full_scans": [ "scip.Definition.1" ]
+}
