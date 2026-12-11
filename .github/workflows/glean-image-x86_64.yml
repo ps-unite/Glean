@@ -75,6 +75,7 @@ jobs:
           target: deps
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:deps
+            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:deps,mode=max
           push: false
 
