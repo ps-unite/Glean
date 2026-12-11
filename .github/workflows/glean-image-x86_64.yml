@@ -1,5 +1,7 @@
 # Build the x86_64 Glean image from docker/x86_64/Dockerfile, run `make test` inside it,
-# and push the runtime image to ghcr.io/<owner>/glean when the tests pass.
+# and push the runtime image to ghcr.io/<owner>/glean when the tests pass on main.
+# The push uses the workflow's own GITHUB_TOKEN (packages: write), so it needs no stored secrets.
+# The package must be public for clusters to pull it without a pull secret.
 #
 # Checkpointing: each Dockerfile stage is built by its own step, and each step exports its
 # layers to the registry cache (ghcr.io/<owner>/glean-buildcache) as soon as it finishes.
@@ -17,7 +19,12 @@ on:
         description: Push the runtime image if tests pass
         type: boolean
         default: true
-  # Build and test on PRs that touch the image; the runtime image is only pushed on manual runs.
+  # Merges to main build, test and push. PRs that touch the image build and test only.
+  push:
+    branches: [main]
+    paths:
+      - docker/x86_64/**
+      - .github/workflows/glean-image-x86_64.yml
   pull_request:
     paths:
       - docker/x86_64/**
@@ -159,8 +166,13 @@ jobs:
           cache-to: type=registry,ref=${{ env.CACHE }},mode=max
           push: false
 
+      # Push only from main: a merge, or a manual run with `push` ticked. PRs build and test only.
+      - name: Short commit SHA
+        id: sha
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
       - name: Push runtime image
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.push }}
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.push) }}
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -172,5 +184,5 @@ jobs:
             type=registry,ref=${{ env.CACHE_INDEXERS }}
           push: true
           tags: |
-            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short }}
             ${{ env.IMAGE }}:latest
