@@ -17,6 +17,16 @@ on:
         description: Push the runtime image if tests pass
         type: boolean
         default: true
+  # Build and test on PRs that touch the image; the runtime image is only pushed on manual runs.
+  pull_request:
+    paths:
+      - docker/x86_64/**
+      - .github/workflows/glean-image-x86_64.yml
+
+# Never cancel a running build: a cancelled stage loses its unexported work.
+concurrency:
+  group: glean-image-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -28,7 +38,7 @@ env:
 
 jobs:
   image:
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
     timeout-minutes: 355
     steps:
       - name: Free disk and add swap
@@ -146,7 +156,7 @@ jobs:
           push: false
 
       - name: Push runtime image
-        if: ${{ inputs.push }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.push }}
         uses: docker/build-push-action@v6
         with:
           context: .
