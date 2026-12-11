@@ -8,7 +8,7 @@
         "toolArgs": [
           "--module-version=glean",
           "-o",
-          "/tmp/glean-scip-8d54d3ab2c6f5678/index.scip"
+          "index.scip"
         ],
         "version": "0.2.10"
       },
