@@ -995,18 +995,23 @@ impl Env {
     /// first time. A symbol without descriptors, such as a raw Swift USR, is
     /// not a valid global symbol and has no parts.
     fn symbol_parts_facts(&mut self, symbol_id: ScipId, scip_symbol: &str) {
-        if self.symbol_parts
-            && let ScipSymbol::Global {
-                scheme,
-                package,
-                descriptors,
-            } = parse_scip_symbol(scip_symbol)
-            && let Some(parts) = ParsedSymbol::new(scheme, package, descriptors)
-        {
-            let parts_id = self.next_id();
-            self.out.parsed_symbol(parts_id, parts);
-            self.out.symbol_parts(symbol_id, parts_id);
+        if !self.symbol_parts {
+            return;
         }
+        let ScipSymbol::Global {
+            scheme,
+            package,
+            descriptors,
+        } = parse_scip_symbol(scip_symbol)
+        else {
+            return;
+        };
+        let Some(parts) = ParsedSymbol::new(scheme, package, descriptors) else {
+            return;
+        };
+        let parts_id = self.next_id();
+        self.out.parsed_symbol(parts_id, parts);
+        self.out.symbol_parts(symbol_id, parts_id);
     }
 }
 
