@@ -44,7 +44,6 @@ env:
   # One cache tag per stage. An export replaces everything under its tag, so stages sharing a tag would each wipe
   # the later stages' layers (deps runs first, so thrift onwards would never hit). Each stage reads its own tag from
   # the last run and the stage before it from this run; mode=max exports every layer up to the target.
-  # :buildcache is the old shared tag, read once so the first run on per-stage tags doesn't rebuild; drop it after.
   CACHE: ghcr.io/${{ github.repository_owner }}/glean-buildcache
 
 jobs:
@@ -75,7 +74,6 @@ jobs:
           target: deps
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:deps
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:deps,mode=max
           push: false
 
@@ -89,7 +87,6 @@ jobs:
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:thrift
             type=registry,ref=${{ env.CACHE }}:deps
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:thrift,mode=max
           push: false
 
@@ -103,7 +100,6 @@ jobs:
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:gen
             type=registry,ref=${{ env.CACHE }}:thrift
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:gen,mode=max
           push: false
 
@@ -117,7 +113,6 @@ jobs:
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:hsdeps
             type=registry,ref=${{ env.CACHE }}:gen
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:hsdeps,mode=max
           push: false
 
@@ -131,7 +126,6 @@ jobs:
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:core
             type=registry,ref=${{ env.CACHE }}:hsdeps
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:core,mode=max
           push: false
 
@@ -145,7 +139,6 @@ jobs:
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:schema
             type=registry,ref=${{ env.CACHE }}:core
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:schema,mode=max
           push: false
 
@@ -159,7 +152,6 @@ jobs:
           cache-from: |
             type=registry,ref=${{ env.CACHE }}:build
             type=registry,ref=${{ env.CACHE }}:schema
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:build,mode=max
           push: false
 
@@ -187,7 +179,6 @@ jobs:
             type=registry,ref=${{ env.CACHE }}:test
             type=registry,ref=${{ env.CACHE }}:build
             type=registry,ref=${{ env.CACHE }}:indexers
-            type=registry,ref=${{ env.CACHE }}:buildcache
           cache-to: type=registry,ref=${{ env.CACHE }}:test,mode=max
           push: false
 
@@ -208,7 +199,6 @@ jobs:
             type=registry,ref=${{ env.CACHE }}:test
             type=registry,ref=${{ env.CACHE }}:build
             type=registry,ref=${{ env.CACHE }}:indexers
-            type=registry,ref=${{ env.CACHE }}:buildcache
           push: true
           tags: |
             ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short }}
