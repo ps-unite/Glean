@@ -196,9 +196,11 @@ jobs:
           platforms: linux/amd64
           target: runtime
           cache-from: |
+            type=registry,ref=${{ env.CACHE }}:runtime
             type=registry,ref=${{ env.CACHE }}:test
             type=registry,ref=${{ env.CACHE }}:build
             type=registry,ref=${{ env.CACHE }}:indexers
+          cache-to: type=registry,ref=${{ env.CACHE }}:runtime,mode=max
           push: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.push) }}
           tags: |
             ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short }}

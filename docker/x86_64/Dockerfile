@@ -136,6 +136,10 @@ COPY --from=indexers /opt/indexers/bin/scip-to-glean /opt/glean/bin/scip-to-glea
 COPY --from=build /out/schema /opt/glean/glean/schema
 COPY LICENSE /opt/glean/LICENSE
 ENV PATH=/opt/glean/bin:$PATH LD_LIBRARY_PATH=/opt/glean/lib glean_datadir=/opt/glean
-RUN glean --help >/dev/null && glean-server --help >/dev/null
+# Smoke test. glean-server has no --help: given any arguments it starts serving. So start it and require that it's
+# still running after 15 seconds (timeout exits 124); a missing library or schema makes it exit sooner.
+RUN glean --help >/dev/null && mkdir -p /tmp/smoke-db \
+ && { timeout 15 glean-server --db-root=/tmp/smoke-db --port=12345; test $? -eq 124; } \
+ && rm -rf /tmp/smoke-db
 WORKDIR /data
 ENTRYPOINT ["glean"]
