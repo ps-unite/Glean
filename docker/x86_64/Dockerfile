@@ -132,9 +132,14 @@ LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 COPY --from=build /out/lib /opt/glean/lib
 COPY --from=build /out/bin /opt/glean/bin
 COPY --from=indexers /opt/indexers/bin/scip-to-glean /opt/glean/bin/scip-to-glean
-COPY --from=build /out/schema /opt/glean/schema
+# Glean's default schema location is $datadir/glean/schema/source, and Cabal reads $datadir from glean_datadir.
+COPY --from=build /out/schema /opt/glean/glean/schema
 COPY LICENSE /opt/glean/LICENSE
-ENV PATH=/opt/glean/bin:$PATH LD_LIBRARY_PATH=/opt/glean/lib GLEAN_SCHEMA=/opt/glean/schema/source
-RUN glean --help >/dev/null && glean-server --help >/dev/null
+ENV PATH=/opt/glean/bin:$PATH LD_LIBRARY_PATH=/opt/glean/lib glean_datadir=/opt/glean
+# Smoke test. glean-server has no --help: given any arguments it starts serving. So start it and require that it's
+# still running after 15 seconds (timeout exits 124); a missing library or schema makes it exit sooner.
+RUN glean --help >/dev/null && mkdir -p /tmp/smoke-db \
+ && { timeout 15 glean-server --db-root=/tmp/smoke-db --port=12345; test $? -eq 124; } \
+ && rm -rf /tmp/smoke-db
 WORKDIR /data
 ENTRYPOINT ["glean"]
