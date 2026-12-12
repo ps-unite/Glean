@@ -49,6 +49,17 @@
       "file": { "key": "leaphash.go" },
       "range": {
         "lineBegin": 24,
+        "columnBegin": 1,
+        "lineEnd": 68,
+        "columnEnd": 1
+      }
+    }
+  },
+  {
+    "key": {
+      "file": { "key": "leaphash.go" },
+      "range": {
+        "lineBegin": 24,
         "columnBegin": 6,
         "lineEnd": 24,
         "columnEnd": 12

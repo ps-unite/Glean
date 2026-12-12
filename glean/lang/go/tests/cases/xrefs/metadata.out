@@ -5,8 +5,8 @@
       "version": 0,
       "toolInfo": {
         "toolName": "scip-go",
-        "toolArgs": [ ],
-        "version": "0.1.18"
+        "toolArgs": [ "--module-version=glean", "-o", "index.scip" ],
+        "version": "0.2.10"
       },
       "projectRoot": "",
       "textEncoding": 1

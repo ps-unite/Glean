@@ -61,12 +61,15 @@ indexer = Indexer {
     forM_ goPackagesDriverBinary (setEnv "GOPACKAGESDRIVER")
     val <- SCIP.runIndexer SCIP.ScipIndexerParams {
         scipBinary = scipGoBinary,
-        scipArgs = \outFile ->
-           ["--module-version=glean", "-o", outFile ]
+        -- Write index.scip into the repo, as the python and dotnet drivers do:
+        -- scip-go records its arguments in the index metadata, so a temporary
+        -- output path would make that metadata differ on every run.
+        scipArgs = \_ ->
+           ["--module-version=glean", "-o", "index.scip" ]
            ++ scipExtraArgs,
         scipOutDir = Nothing,
         scipRoot = indexerRoot,
-        scipWritesLocal = False,
+        scipWritesLocal = True,
         scipToGlean = scipToGlean
       }
     sendJsonBatches backend repo (scipGoBinary <> "/scip") val

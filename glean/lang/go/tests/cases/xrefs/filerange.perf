@@ -1,1 +1,5 @@
-{ "@generated": null, "scip.FileRange.1": 73 }
+{
+  "@generated": null,
+  "facts_searched": { "scip.FileRange.1": 74 },
+  "full_scans": [ "scip.FileRange.1" ]
+}

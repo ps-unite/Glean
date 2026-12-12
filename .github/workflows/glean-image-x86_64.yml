@@ -1,0 +1,215 @@
+# Build the x86_64 Glean image from docker/x86_64/Dockerfile, run `make test` inside it,
+# and push the runtime image to ghcr.io/<owner>/glean when the tests pass on main.
+# The push uses the workflow's own GITHUB_TOKEN (packages: write), so it needs no stored secrets.
+# The package must be public for clusters to pull it without a pull secret.
+#
+# Checkpointing: each Dockerfile stage is built by its own step, and each step exports its
+# layers to the registry cache (ghcr.io/<owner>/glean-buildcache) as soon as it finishes.
+# If the runner dies or the job hits the 6-hour limit, re-running skips every finished stage
+# and only redoes the one that was in progress.
+name: Glean x86_64 image
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runs-on label (x86_64 Linux)
+        default: ubuntu-20.04-8x32
+      push:
+        description: Push the runtime image if tests pass
+        type: boolean
+        default: true
+  # Merges to main build, test and push. PRs that touch the image build and test only.
+  push:
+    branches: [main]
+    paths:
+      - docker/x86_64/**
+      - .github/workflows/glean-image-x86_64.yml
+  pull_request:
+    paths:
+      - docker/x86_64/**
+      - .github/workflows/glean-image-x86_64.yml
+
+# Never cancel a running build: a cancelled stage loses its unexported work.
+concurrency:
+  group: glean-image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/glean
+  # One cache tag per stage. An export replaces everything under its tag, so stages sharing a tag would each wipe
+  # the later stages' layers (deps runs first, so thrift onwards would never hit). Each stage reads its own tag from
+  # the last run and the stage before it from this run; mode=max exports every layer up to the target.
+  # :buildcache is the old shared tag, read once so the first run on per-stage tags doesn't rebuild; drop it after.
+  CACHE: ghcr.io/${{ github.repository_owner }}/glean-buildcache
+
+jobs:
+  image:
+    runs-on: ${{ inputs.runner || 'ubuntu-20.04-8x32' }}
+    timeout-minutes: 355
+    steps:
+      - name: Free disk and add swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 16G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+          df -h / && free -g && nproc
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # One step per stage, in dependency order. Each export from deps to build is a superset of the previous one.
+      - name: Stage deps
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: deps
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:deps
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:deps,mode=max
+          push: false
+
+      - name: Stage thrift
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: thrift
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:thrift
+            type=registry,ref=${{ env.CACHE }}:deps
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:thrift,mode=max
+          push: false
+
+      - name: Stage gen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: gen
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:gen
+            type=registry,ref=${{ env.CACHE }}:thrift
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:gen,mode=max
+          push: false
+
+      - name: Stage hsdeps
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: hsdeps
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:hsdeps
+            type=registry,ref=${{ env.CACHE }}:gen
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:hsdeps,mode=max
+          push: false
+
+      - name: Stage core
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: core
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:core
+            type=registry,ref=${{ env.CACHE }}:hsdeps
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:core,mode=max
+          push: false
+
+      - name: Stage schema
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: schema
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:schema
+            type=registry,ref=${{ env.CACHE }}:core
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:schema,mode=max
+          push: false
+
+      - name: Stage build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: build
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:build
+            type=registry,ref=${{ env.CACHE }}:schema
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:build,mode=max
+          push: false
+
+      # Indexers don't depend on the Haskell stages; they're built here so `test` finds them in the cache.
+      - name: Stage indexers
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: indexers
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:indexers
+          cache-to: type=registry,ref=${{ env.CACHE }}:indexers,mode=max
+          push: false
+
+      - name: Stage test (make test)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: test
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:test
+            type=registry,ref=${{ env.CACHE }}:build
+            type=registry,ref=${{ env.CACHE }}:indexers
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          cache-to: type=registry,ref=${{ env.CACHE }}:test,mode=max
+          push: false
+
+      # Push only from main: a merge, or a manual run with `push` ticked. PRs build and test only.
+      - name: Short commit SHA
+        id: sha
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Push runtime image
+        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.push) }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/x86_64/Dockerfile
+          platforms: linux/amd64
+          target: runtime
+          cache-from: |
+            type=registry,ref=${{ env.CACHE }}:test
+            type=registry,ref=${{ env.CACHE }}:build
+            type=registry,ref=${{ env.CACHE }}:indexers
+            type=registry,ref=${{ env.CACHE }}:buildcache
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short }}
+            ${{ env.IMAGE }}:latest

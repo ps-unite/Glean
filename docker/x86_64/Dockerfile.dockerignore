@@ -1,0 +1,11 @@
+# Used instead of the root .dockerignore when building docker/x86_64/Dockerfile.
+# Keeps CI and Docker files out of the build context so editing them doesn't invalidate cached layers.
+dist-newstyle
+.build
+Dockerfile
+*~
+.git
+.github
+docker/**
+!docker/x86_64/cabal-make.sh
+glean/lang/scip/indexer/scip_to_glean/target

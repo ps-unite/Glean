@@ -2,10 +2,76 @@
   "@generated",
   {
     "key": {
+      "symbol": { "key": "leaphash.go/local 0" },
+      "name": { "key": "local 0" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 1" },
+      "name": { "key": "local 1" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 10" },
+      "name": { "key": "local 10" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 2" },
+      "name": { "key": "local 2" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 3" },
+      "name": { "key": "local 3" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 4" },
+      "name": { "key": "local 4" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 5" },
+      "name": { "key": "local 5" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 6" },
+      "name": { "key": "local 6" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 7" },
+      "name": { "key": "local 7" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 8" },
+      "name": { "key": "local 8" }
+    }
+  },
+  {
+    "key": {
+      "symbol": { "key": "leaphash.go/local 9" },
+      "name": { "key": "local 9" }
+    }
+  },
+  {
+    "key": {
       "symbol": {
         "key": "scip-go gomod github.com/facebook/time glean `github.com/facebook/time`/"
       },
-      "name": { "key": "`github.com/facebook/time`" }
+      "name": { "key": "github.com/facebook/time" }
     }
   },
   {
@@ -13,7 +79,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/facebook/time glean `github.com/facebook/time`/Compute()."
       },
-      "name": { "key": "`github.com/facebook/time`/Compute()" }
+      "name": { "key": "Compute" }
     }
   },
   {
@@ -21,7 +87,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 `crypto/sha1`/"
       },
-      "name": { "key": "`crypto/sha1`" }
+      "name": { "key": "crypto/sha1" }
     }
   },
   {
@@ -29,7 +95,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 `crypto/sha1`/Sum()."
       },
-      "name": { "key": "`crypto/sha1`/Sum()" }
+      "name": { "key": "Sum" }
     }
   },
   {
@@ -43,7 +109,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 fmt/Sprintf()."
       },
-      "name": { "key": "fmt/Sprintf()" }
+      "name": { "key": "Sprintf" }
     }
   },
   {
@@ -59,7 +125,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 strings/HasPrefix()."
       },
-      "name": { "key": "strings/HasPrefix()" }
+      "name": { "key": "HasPrefix" }
     }
   },
   {
@@ -67,7 +133,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 strings/Index()."
       },
-      "name": { "key": "strings/Index()" }
+      "name": { "key": "Index" }
     }
   },
   {
@@ -75,7 +141,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 strings/Map()."
       },
-      "name": { "key": "strings/Map()" }
+      "name": { "key": "Map" }
     }
   },
   {
@@ -83,7 +149,7 @@
       "symbol": {
         "key": "scip-go gomod github.com/golang/go/src go1.16 strings/Split()."
       },
-      "name": { "key": "strings/Split()" }
+      "name": { "key": "Split" }
     }
   }
 ]

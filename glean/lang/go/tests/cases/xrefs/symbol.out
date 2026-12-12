@@ -1,5 +1,16 @@
 [
   "@generated",
+  { "key": "leaphash.go/local 0" },
+  { "key": "leaphash.go/local 1" },
+  { "key": "leaphash.go/local 10" },
+  { "key": "leaphash.go/local 2" },
+  { "key": "leaphash.go/local 3" },
+  { "key": "leaphash.go/local 4" },
+  { "key": "leaphash.go/local 5" },
+  { "key": "leaphash.go/local 6" },
+  { "key": "leaphash.go/local 7" },
+  { "key": "leaphash.go/local 8" },
+  { "key": "leaphash.go/local 9" },
   {
     "key": "scip-go gomod github.com/facebook/time glean `github.com/facebook/time`/"
   },

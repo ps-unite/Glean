@@ -6,6 +6,281 @@
         "go": {
           "defn": {
             "key": {
+              "symbol": { "key": "leaphash.go/local 0" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 24,
+                    "columnBegin": 14,
+                    "lineEnd": 24,
+                    "columnEnd": 17
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 1" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 25,
+                    "columnBegin": 2,
+                    "lineEnd": 25,
+                    "columnEnd": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 10" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 60,
+                    "columnBegin": 6,
+                    "lineEnd": 60,
+                    "columnEnd": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 2" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 27,
+                    "columnBegin": 6,
+                    "lineEnd": 27,
+                    "columnEnd": 13
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 3" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 28,
+                    "columnBegin": 2,
+                    "lineEnd": 28,
+                    "columnEnd": 13
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 4" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 28,
+                    "columnBegin": 23,
+                    "lineEnd": 28,
+                    "columnEnd": 23
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 5" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 35,
+                    "columnBegin": 6,
+                    "lineEnd": 35,
+                    "columnEnd": 6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 6" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 44,
+                    "columnBegin": 4,
+                    "lineEnd": 44,
+                    "columnEnd": 7
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 7" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 46,
+                    "columnBegin": 4,
+                    "lineEnd": 46,
+                    "columnEnd": 13
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 8" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 56,
+                    "columnBegin": 2,
+                    "lineEnd": 56,
+                    "columnEnd": 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
+              "symbol": { "key": "leaphash.go/local 9" },
+              "location": {
+                "key": {
+                  "file": { "key": "leaphash.go" },
+                  "range": {
+                    "lineBegin": 58,
+                    "columnBegin": 6,
+                    "lineEnd": 58,
+                    "columnEnd": 16
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "info": { "kind": 14, "isAbstract": false }
+    }
+  },
+  {
+    "key": {
+      "entity": {
+        "go": {
+          "defn": {
+            "key": {
               "symbol": {
                 "key": "scip-go gomod github.com/facebook/time glean `github.com/facebook/time`/"
               },
@@ -51,7 +326,7 @@
           }
         }
       },
-      "info": { "kind": 7, "isAbstract": false }
+      "info": { "kind": 13, "isAbstract": false }
     }
   }
 ]
