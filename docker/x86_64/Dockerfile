@@ -132,9 +132,10 @@ LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 COPY --from=build /out/lib /opt/glean/lib
 COPY --from=build /out/bin /opt/glean/bin
 COPY --from=indexers /opt/indexers/bin/scip-to-glean /opt/glean/bin/scip-to-glean
-COPY --from=build /out/schema /opt/glean/schema
+# Glean's default schema location is $datadir/glean/schema/source, and Cabal reads $datadir from glean_datadir.
+COPY --from=build /out/schema /opt/glean/glean/schema
 COPY LICENSE /opt/glean/LICENSE
-ENV PATH=/opt/glean/bin:$PATH LD_LIBRARY_PATH=/opt/glean/lib GLEAN_SCHEMA=/opt/glean/schema/source
+ENV PATH=/opt/glean/bin:$PATH LD_LIBRARY_PATH=/opt/glean/lib glean_datadir=/opt/glean
 RUN glean --help >/dev/null && glean-server --help >/dev/null
 WORKDIR /data
 ENTRYPOINT ["glean"]

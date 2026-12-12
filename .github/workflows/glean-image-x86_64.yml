@@ -182,13 +182,13 @@ jobs:
           cache-to: type=registry,ref=${{ env.CACHE }}:test,mode=max
           push: false
 
-      # Push only from main: a merge, or a manual run with `push` ticked. PRs build and test only.
+      # Push only from main: a merge, or a manual run with `push` ticked.
       - name: Short commit SHA
         id: sha
         run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
-      - name: Push runtime image
-        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.push) }}
+      # Every run builds the runtime image, so its smoke test runs on PRs too; only main pushes it.
+      - name: Runtime image
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -199,7 +199,7 @@ jobs:
             type=registry,ref=${{ env.CACHE }}:test
             type=registry,ref=${{ env.CACHE }}:build
             type=registry,ref=${{ env.CACHE }}:indexers
-          push: true
+          push: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.push) }}
           tags: |
             ${{ env.IMAGE }}:sha-${{ steps.sha.outputs.short }}
             ${{ env.IMAGE }}:latest
